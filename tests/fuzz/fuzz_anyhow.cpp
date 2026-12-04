@@ -248,7 +248,9 @@ Expected<void> ensure( // NOLINT(readability-function-cognitive-complexity)
     return {};
 }
 
-enum class Op : std::uint8_t {
+// ConsumeEnum needs kMaxValue
+// the initializers can't be consistent
+enum class Op : std::uint8_t { // NOLINT(readability-enum-initial-value)
     NewFail,
     NewFailWith,
     NewDirect,

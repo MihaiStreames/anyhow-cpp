@@ -1,11 +1,15 @@
 cmake_minimum_required(VERSION 3.22)
 project(
   anyhow-cpp
-  VERSION 0.2.0
+  VERSION 0.2.1
   DESCRIPTION "Rust's anyhow, ported to C++20."
   LANGUAGES CXX)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+# Must precede any use of CMAKE_INSTALL_* (e.g. the install include dir below)
+include(GNUInstallDirs)
+include(CMakePackageConfigHelpers)
 
 # Library target
 
@@ -18,10 +22,12 @@ target_include_directories(
 
 target_compile_features(anyhow INTERFACE cxx_std_20)
 
-# Install rules
+# __VA_OPT__ (used by ANYHOW_ENSURE / ANYHOW_BAIL) needs the conforming
+# preprocessor on MSVC
+target_compile_options(anyhow
+                       INTERFACE $<$<CXX_COMPILER_ID:MSVC>:/Zc:preprocessor>)
 
-include(GNUInstallDirs)
-include(CMakePackageConfigHelpers)
+# Install rules
 
 install(DIRECTORY src/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
 
@@ -40,17 +46,26 @@ configure_package_config_file(
 write_basic_package_version_file(
   ${CMAKE_CURRENT_BINARY_DIR}/anyhow-config-version.cmake
   VERSION ${PROJECT_VERSION}
-  COMPATIBILITY SameMajorVersion)
+  COMPATIBILITY SameMajorVersion ARCH_INDEPENDENT)
 
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/anyhow-config.cmake
               ${CMAKE_CURRENT_BINARY_DIR}/anyhow-config-version.cmake
         DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/anyhow)
 
-# Tests (opt-in)
+# Tests and fuzz targets (opt-in)
 
 option(ANYHOW_BUILD_TESTS "Build anyhow-cpp tests" OFF)
+option(ANYHOW_BUILD_FUZZ
+       "Build libFuzzer fuzz targets (requires clang + -fsanitize=fuzzer)" OFF)
+
+if(ANYHOW_BUILD_TESTS OR ANYHOW_BUILD_FUZZ)
+  enable_testing()
+endif()
 
 if(ANYHOW_BUILD_TESTS)
-  enable_testing()
   add_subdirectory(tests)
+endif()
+
+if(ANYHOW_BUILD_FUZZ)
+  add_subdirectory(tests/fuzz)
 endif()

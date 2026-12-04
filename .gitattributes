@@ -1,1 +1,4 @@
 * text=auto eol=lf
+
+tests/** linguist-vendored
+tests/fuzz/corpus/** -text

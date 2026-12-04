@@ -2,6 +2,8 @@
 
 A feature-by-feature comparison between [`anyhow`](https://github.com/dtolnay/anyhow) and this port. The goal is API familiarity: if you know `anyhow`, the C++ side should read the same way wherever the language allows it (or where it cannot).
 
+The snippets below are also collected as plain source files, in the same order: [`example.rs`](example.rs) and [`example.cpp`](example.cpp).
+
 ## Table of contents
 
 - [Result type](#result-type)

@@ -8,6 +8,16 @@ on:
       - "**.cpp"
       - "**/CMakeLists.txt"
       - "cmake/**"
+      - "CMakePresets.json"
+      - ".github/workflows/ci.yml"
+  push:
+    branches: [master]
+    paths:
+      - "**.hpp"
+      - "**.cpp"
+      - "**/CMakeLists.txt"
+      - "cmake/**"
+      - "CMakePresets.json"
       - ".github/workflows/ci.yml"
 
 permissions: {}

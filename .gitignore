@@ -1,6 +1,7 @@
 ### Build directories ###
 build/
 build-asan/
+build-fuzz/
 out/
 cmake-build-*/
 
@@ -38,8 +39,7 @@ compile_commands.json
 *.d
 
 ### Fuzz ###
-fuzz/corpus/
-fuzz/artifacts/
+tests/fuzz/artifacts/
 fuzz-*/
 crash-*
 leak-*

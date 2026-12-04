@@ -189,7 +189,7 @@ auto guard = anyhow::ScopeGuard{[&] { cleanup(); }};
 
 ### Frame buffer depth
 
-Override at compile time (default: `16`). When full, oldest frames are evicted. Must be defined before any anyhow include.
+Override at compile time (default: `16`, minimum: `1`). When full, oldest frames are evicted. Must be defined before any `anyhow` include.
 
 ```cpp
 #define ANYHOW_MAX_FRAMES 32

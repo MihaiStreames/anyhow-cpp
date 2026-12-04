@@ -2,6 +2,19 @@
 
 All notable changes to this project.
 
+## [0.2.1] - Unreleased
+
+### Fixed
+
+- `find_package(anyhow)`: the installed `anyhow::anyhow` target now carries its include directory, so `#include <anyhow.hpp>` resolves without extra setup
+- `find_package(anyhow)` no longer rejects an install made with a different pointer size (e.g. a 32-bit project against a 64-bit install)
+- MSVC: linking `anyhow::anyhow` now adds `/Zc:preprocessor`, which `ANYHOW_ENSURE` and `ANYHOW_BAIL` need; you no longer have to set it yourself
+- `ANYHOW_MAX_FRAMES` above 255 no longer corrupts the frame trace: `Failure::count` is now `std::size_t` (was `uint8_t`)
+
+### Changed
+
+- `ANYHOW_MAX_FRAMES` below 1 is now a compile error
+
 ## [0.2.0] - 2026-07-08
 
 ### Added

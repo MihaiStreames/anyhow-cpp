@@ -1,7 +1,7 @@
 #pragma once
 
 #include <array>
-#include <cstdint>
+#include <cstddef>
 #include <ostream>
 #include <ranges>
 #include <source_location>
@@ -25,11 +25,12 @@ namespace anyhow {
 /// the oldest frame is evicted on each `push`.
 struct [[nodiscard]] Failure {
     static constexpr std::size_t MAX_FRAMES = ANYHOW_MAX_FRAMES;
+    static_assert(MAX_FRAMES >= 1, "ANYHOW_MAX_FRAMES must be at least 1");
 
     ErrorInfo                     error;
     std::vector<std::string>      context;
     std::array<Frame, MAX_FRAMES> frames {};
-    uint8_t                       count = 0;
+    std::size_t                   count = 0; ///< Number of valid entries in `frames`.
 
     Failure() = default;
 

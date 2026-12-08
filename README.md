@@ -4,7 +4,7 @@ Header-only C++20 result type with propagating stacktraced errors, inspired by R
 
 [![C++](https://img.shields.io/badge/20-f34b7d?logo=cplusplus&logoColor=white)](https://en.cppreference.com/w/cpp/20)
 [![Release](https://img.shields.io/github/v/release/MihaiStreames/anyhow-cpp?label=release)](https://github.com/MihaiStreames/anyhow-cpp/releases)
-[![CI](https://github.com/MihaiStreames/anyhow-cpp/actions/workflows/ci.yml/badge.svg)](https://github.com/MihaiStreames/anyhow-cpp/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/MihaiStreames/anyhow-cpp/ci.yml?branch=master&label=ci)](https://github.com/MihaiStreames/anyhow-cpp/actions/workflows/ci.yml)
 [![License](https://img.shields.io/github/license/MihaiStreames/anyhow-cpp?label=license)](LICENSE)
 
 ```cpp

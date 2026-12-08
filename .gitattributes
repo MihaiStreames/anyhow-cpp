@@ -1,4 +1,4 @@
 * text=auto eol=lf
 
-tests/** linguist-vendored
+tests/** linguist-detectable=false
 tests/fuzz/corpus/** -text
